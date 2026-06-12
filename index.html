@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scaling a Tutoring Marketplace: The Problems Nobody Warns You About</title>
+<meta name="description" content="The operational walls a tutoring app hits as it grows — supply liquidity, no-shows, payout trust, quality control — and the practical ways teams get past them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#0057FF;
+    --primary-dark:#0044cc;
+    --ink:#313339;
+    --ink-soft:#5b6168;
+    --bg:#f4f6fb;
+    --surface:#ffffff;
+    --line:#e3e7f0;
+    --accent:#FF5A3C;
+    --tint:#eef3ff;
+    --h:"Montserrat",system-ui,sans-serif;
+    --ui:"Open Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--ui);color:var(--ink);background:var(--bg);font-size:18px;line-height:1.68;-webkit-font-smoothing:antialiased}
+  a{color:var(--primary)}
+  a:hover{color:var(--primary-dark)}
+
+  .shell{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+  header.top .shell{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .mark{font-family:var(--h);font-weight:800;font-size:18px;letter-spacing:-.01em}
+  .mark em{font-style:normal;color:var(--primary)}
+  header.top .pill{font-family:var(--h);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);border:1px solid var(--line);padding:7px 14px;border-radius:30px}
+
+  .hero{background:var(--surface);border-bottom:1px solid var(--line);padding:66px 0 50px}
+  .hero .kick{font-family:var(--h);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:var(--accent);margin-bottom:18px}
+  h1{font-family:var(--h);font-weight:800;letter-spacing:-.025em;line-height:1.07;font-size:clamp(30px,5vw,50px);max-width:820px}
+  .sub{margin-top:22px;font-size:20px;color:var(--ink-soft);max-width:680px}
+
+  .grid{display:grid;grid-template-columns:1fr 300px;gap:48px;padding:50px 0}
+  @media(max-width:900px){.grid{grid-template-columns:1fr;gap:30px}}
+
+  main p{margin:0 0 20px;max-width:720px}
+  .open::first-letter{font-family:var(--h);font-weight:800;float:left;font-size:60px;line-height:.8;padding:6px 12px 0 0;color:var(--primary)}
+  h2{font-family:var(--h);font-weight:700;letter-spacing:-.015em;font-size:clamp(23px,3.4vw,30px);margin:46px 0 8px}
+  h2 .num{color:var(--primary);font-size:.7em;vertical-align:super;margin-right:8px}
+  h2:first-of-type{margin-top:8px}
+  .lead{color:var(--ink-soft);font-style:italic;margin-bottom:14px}
+
+  .problem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:18px 0 8px}
+  .problem .lbl{font-family:var(--h);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+  .problem .lbl.fix{color:var(--primary)}
+  .problem p{margin:8px 0 0}
+
+  aside{position:sticky;top:24px;align-self:start}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:18px}
+  .card h4{font-family:var(--h);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin-bottom:14px}
+  .tocs{list-style:none}
+  .tocs li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .tocs li:last-child{border:0}
+  .tocs a{text-decoration:none;color:var(--ink);display:flex;gap:10px}
+  .tocs a:hover{color:var(--primary)}
+  .tocs span{font-family:var(--h);font-weight:800;color:var(--primary)}
+  .factbox{background:var(--tint);border:1px solid #d7e2ff;border-radius:14px;padding:22px}
+  .factbox .big{font-family:var(--h);font-weight:800;font-size:34px;color:var(--primary);line-height:1}
+  .factbox p{font-size:14px;color:var(--ink-soft);margin-top:10px}
+
+  .cta{background:var(--ink);color:#fff;border-radius:16px;padding:40px;margin:40px 0;max-width:720px}
+  .cta h2{color:#fff;margin:0 0 10px}
+  .cta p{color:#c4c9d2;max-width:540px;margin:0}
+  .btn{display:inline-block;margin-top:18px;background:var(--primary);color:#fff;font-family:var(--h);font-weight:700;padding:13px 26px;border-radius:10px;text-decoration:none}
+  .btn:hover{background:var(--primary-dark)}
+
+  footer{background:var(--surface);border-top:1px solid var(--line);padding:30px 0}
+  footer .shell{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--ink-soft);font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell">
+    <div class="mark">Ledger<em>&amp;</em>Loop</div>
+    <span class="pill">Operators' brief</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="shell">
+    <div class="kick">Growth · Edtech marketplaces</div>
+    <h1>Scaling a tutoring marketplace: the problems nobody warns you about</h1>
+    <p class="sub">Your MVP works. Students book, tutors teach, money moves. Then you grow — and a whole second set of problems shows up that has nothing to do with code.</p>
+  </div>
+</section>
+
+<div class="shell">
+  <div class="grid">
+    <main>
+      <p class="open">Getting a tutoring app to its first hundred lessons is a build problem. Getting it to its first ten thousand is an operations problem — and the two need different muscles. Most teams plan carefully for the first and get blindsided by the second. The walls you hit while scaling aren't bugs. They're structural, and they show up in roughly the same order every time.</p>
+
+      <p>Here are the four that catch almost everyone, and the practical ways teams get past them.</p>
+
+      <h2 id="liquidity"><span class="num">01</span>Supply and demand never grow in step</h2>
+      <p class="lead">The marketplace cold-start problem, in its tutoring-specific form.</p>
+      <div class="problem">
+        <div class="lbl">The wall</div>
+        <p>You run a promo, students flood in, and there aren't enough tutors in the right subjects at the right times. Or the reverse — you recruit tutors and they sit idle, get discouraged, and leave. Liquidity is local: "enough tutors" means enough for <em>that subject, that level, that timezone, that hour.</em></p>
+      </div>
+      <div class="problem">
+        <div class="lbl fix">What works</div>
+        <p>Grow in tight segments, not all at once. Lock liquidity in one subject and region before opening the next. Build tooling that surfaces where supply is thin <em>before</em> demand arrives, so recruitment runs ahead of marketing instead of chasing it.</p>
+      </div>
+
+      <h2 id="noshows"><span class="num">02</span>No-shows quietly bleed the whole system</h2>
+      <p class="lead">One missed lesson is an annoyance. A no-show rate is an existential threat.</p>
+      <div class="problem">
+        <div class="lbl">The wall</div>
+        <p>Students forget. Tutors double-book. Every no-show burns trust on both sides and costs you a booking you can't get back. At small scale you absorb it. At scale it compounds into churn.</p>
+      </div>
+      <div class="problem">
+        <div class="lbl fix">What works</div>
+        <p>Reminders that actually land (push plus email plus SMS), cancellation windows with teeth, and a rebooking flow that's one tap. Some teams hold a small deposit that's released on attendance. The mechanics matter more than the policy.</p>
+      </div>
+
+      <h2 id="payouts"><span class="num">03</span>Tutors leave when payouts feel shaky</h2>
+      <p class="lead">Your supply side is running a small business on your rails. They notice everything.</p>
+      <div class="problem">
+        <div class="lbl">The wall</div>
+        <p>Late payouts, opaque fees, a refund that claws back money a tutor already counted on — any one of these and your best tutors quietly drift to a competitor. Tutor trust is the asset the whole marketplace sits on.</p>
+      </div>
+      <div class="problem">
+        <div class="lbl fix">What works</div>
+        <p>Predictable payout schedules, a clear earnings dashboard, and escrow that releases on lesson completion so nobody's guessing. This is where a lot of cheap builds cut corners — and where it costs the most later.</p>
+      </div>
+
+      <h2 id="quality"><span class="num">04</span>Quality gets harder to hold as you grow</h2>
+      <p class="lead">Ten great tutors you can vet by hand. A thousand, you can't.</p>
+      <div class="problem">
+        <div class="lbl">The wall</div>
+        <p>Early on, quality is personal — you know every tutor. Past a certain size that breaks, and a few bad sessions in a niche can sink your rating where it's thin. Reviews alone lag the problem.</p>
+      </div>
+      <div class="problem">
+        <div class="lbl fix">What works</div>
+        <p>Structured onboarding, lightweight ongoing checks, and signals beyond star ratings — rebooking rate, completion rate, response time. Catch a slipping tutor from the data before the reviews do.</p>
+      </div>
+
+      <h2 id="scope">None of this is a reason not to build</h2>
+      <p>It's a reason to build with the scaling problems already in view. The teams that handle these walls well tend to have designed for them from the start — the booking, payout and quality systems were never afterthoughts. If you're scoping a build and want to see how an experienced team structures those pieces end to end, it's a useful exercise to map your own plan against a full <a href="https://yojji.io/solutions/tutor-app-development-company">tutor app software development solution</a> and check that the operational layer — not just the screens — is actually accounted for.</p>
+
+      <p>The apps that win the tutoring space aren't the ones with the slickest landing page. They're the ones that made the boring infrastructure trustworthy before they needed it to be. That work is invisible right up until the day it's the only thing that matters.</p>
+
+      <div class="cta">
+        <h2>Plotting your own scale curve?</h2>
+        <p>Walk your roadmap past these four walls before you hit them. The fixes are cheap to design in early and brutal to retrofit late.</p>
+        <a class="btn" href="#liquidity">Back to the four walls</a>
+      </div>
+    </main>
+
+    <aside>
+      <div class="card">
+        <h4>In this brief</h4>
+        <ul class="tocs">
+          <li><a href="#liquidity"><span>01</span> Supply liquidity</a></li>
+          <li><a href="#noshows"><span>02</span> No-shows</a></li>
+          <li><a href="#payouts"><span>03</span> Payout trust</a></li>
+          <li><a href="#quality"><span>04</span> Quality control</a></li>
+          <li><a href="#scope"><span>→</span> Building for it</a></li>
+        </ul>
+      </div>
+      <div class="factbox">
+        <div class="big">1 in 3</div>
+        <p>marketplace churn cases trace back to operational friction — booking, payouts, no-shows — rather than the core product itself.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <div class="shell">
+    <span>Ledger &amp; Loop — operators' briefs on building marketplace businesses.</span>
+    <span>Independent. No sponsored placements.</span>
+  </div>
+</footer>
+
+</body>
+</html>
